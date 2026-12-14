@@ -14,7 +14,7 @@ To end your input from keyboard, press Ctrl+D.
 
 ### Example of usage
 ```bash
-# ./seq_finder numbers
+./seq_finder numbers
 Hello, 555,3512 and 5223 World.
 3512 5223
 ```
