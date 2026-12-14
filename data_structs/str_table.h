@@ -10,8 +10,7 @@ struct str_table {
 };
 
 struct str_table *str_table_init();
-int str_table_appendstr(struct str_table *table, const char *str, 
-        size_t str_len);
+int str_table_appendstr(struct str_table *table, const char *str);
 
 size_t str_table_length(const struct str_table *table);
 char *str_table_get_str(const struct str_table *table, size_t index);

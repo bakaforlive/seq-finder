@@ -15,8 +15,7 @@ struct str_table *str_table_init() {
     return table;
 }
 
-int str_table_appendstr(struct str_table *table, const char *str,
-        size_t str_len) {
+int str_table_appendstr(struct str_table *table, const char *str) {
     if (table == NULL) return -1;
 
     if (table->capacity == table->total_rows) {

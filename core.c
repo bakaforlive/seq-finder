@@ -121,8 +121,7 @@ struct str_table *find_longest_seqs(struct sequence_array *seq_array) {
     struct str_table *table = str_table_init();
     if (table == NULL) return NULL;
 
-    check = str_table_appendstr(table, sequence_getarr(max),
-            sequence_length(max));
+    check = str_table_appendstr(table, sequence_getarr(max));
     if (check == -1) {
         str_table_destroy(table);
         return NULL;
@@ -131,8 +130,7 @@ struct str_table *find_longest_seqs(struct sequence_array *seq_array) {
     for (size_t i = 0; i < sequence_array_length(seq_array); i++) {
         const struct sequence *curr = sequence_array_getseq(seq_array, i);
         if (curr != max && sequence_length(curr) == sequence_length(max)) {
-            check = str_table_appendstr(table, sequence_getarr(curr),
-                    sequence_length(max));
+            check = str_table_appendstr(table, sequence_getarr(curr)); 
             if (check == -1) {
                 str_table_destroy(table);
                 return NULL;
