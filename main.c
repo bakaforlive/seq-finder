@@ -36,9 +36,7 @@ int main(int argc, char **argv) {
         print_docs();
         return 0;
     }
-    // up there is cli parsing
 
-    // down there is core logic
     struct str_table *longest_seq_array = NULL;
     struct sequence_array *seq_array = NULL;
 
@@ -47,6 +45,7 @@ int main(int argc, char **argv) {
         perror("Failed to handle input");
         goto cleanup;
     }
+    /* Checking if user input was empty */
     if (seq_array->count == 0) {
         prog_state = SUCCESS;
         goto cleanup;

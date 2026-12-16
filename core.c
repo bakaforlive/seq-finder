@@ -40,7 +40,6 @@ static chartype_check_t define_chartype(enum sequence_type char_type) {
     }
 }
 
-/* Builds sequence_array struct with specified character type. */
 struct sequence_array *read_sequences(FILE *f, enum sequence_type char_type) {
     if (f == NULL) {
         return NULL;
@@ -57,6 +56,8 @@ struct sequence_array *read_sequences(FILE *f, enum sequence_type char_type) {
     enum sequence_state seq_state = SEQUENCE_END;
 
     int ch, check;
+
+    /* Finds matching sequences and adds it to sequence array */
     while ((ch = fgetc(f)) != EOF) {
         if (is_chartype(ch)) {
             switch (seq_state) {
@@ -102,13 +103,13 @@ cleanup:
     return NULL;
 }
 
-/* finds and adds longest sequences in sequence_array to str_table */
 struct str_table *find_longest_seqs(struct sequence_array *seq_array) {
     if (seq_array == NULL) return NULL;
 
     int check;
     const struct sequence *max = sequence_array_getseq(seq_array, 0);
 
+    /* Finds the first maximum length sequence */
     for (size_t i = 0; i < sequence_array_length(seq_array); i++) {
         const struct sequence *curr = sequence_array_getseq(seq_array, i);
         if (sequence_length(curr) > sequence_length(max)) {
@@ -125,6 +126,7 @@ struct str_table *find_longest_seqs(struct sequence_array *seq_array) {
         return NULL;
     }
 
+    /* Finds others sequences that matches the length of max */
     for (size_t i = 0; i < sequence_array_length(seq_array); i++) {
         const struct sequence *curr = sequence_array_getseq(seq_array, i);
         if (curr != max && sequence_length(curr) == sequence_length(max)) {
