@@ -1,6 +1,5 @@
 #include "sequence_array.h"
 #include <stdlib.h>
-#include <stddef.h>
 
 #define INITIAL_CAP 8
 

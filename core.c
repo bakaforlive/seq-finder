@@ -1,6 +1,4 @@
 #include "core.h"
-#include "data_structs/str_table.h"
-#include <stdlib.h>
 
 enum sequence_state {
     SEQUENCE_PROCESS,

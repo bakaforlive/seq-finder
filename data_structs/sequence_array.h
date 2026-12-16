@@ -11,7 +11,6 @@
 #define SEQUENCE_ARRAY_H
 
 #include "sequence_struct.h"
-#include <stddef.h>
 
 struct sequence_array {
     struct sequence **seq;

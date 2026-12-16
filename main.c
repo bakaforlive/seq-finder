@@ -9,7 +9,6 @@
 
 #include "cli.h"
 #include "core.h"
-#include "data_structs/sequence_struct.h"
 
 #define ARGS_REQUIRED 2
 
